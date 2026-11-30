@@ -112,8 +112,8 @@ BOOL CAboutDlg::OnInitDialog()
    BITMAP bmInfo;
    bmp.GetObject(sizeof bmInfo, &bmInfo);
 
-//   m_ilLogo.Create(bmInfo.bmWidth, bmInfo.bmHeight, ILC_COLOR24 | ILC_MASK, 1 /*initial*/, 1 /*grow*/);
-   m_ilLogo.Create(bmInfo.bmWidth, bmInfo.bmHeight, ILC_COLOR | ILC_MASK, 1 /*initial*/, 1 /*grow*/);
+   // ILC_COLOR defaults to 4-bit color, which turns the logo's orange marker olive.
+   m_ilLogo.Create(bmInfo.bmWidth, bmInfo.bmHeight, ILC_COLOR24 | ILC_MASK, 1 /*initial*/, 1 /*grow*/);
    m_ilLogo.Add(&bmp, RGB(0xff, 0xff, 0xff) /*white is transparent*/);
 
    // setup links
