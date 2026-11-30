@@ -228,6 +228,9 @@ jobs:
   publish:
     needs: [ version, package ]
     runs-on: ubuntu-latest
+    # The repository's default GITHUB_TOKEN is read-only; this job pushes the tag and creates the release.
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
