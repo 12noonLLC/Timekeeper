@@ -52,7 +52,9 @@ jobs:
     if: (github.event_name == 'workflow_dispatch') || (!contains(toJson(github.event.commits.*.message), '***NO_CI***') && !contains(toJson(github.event.commits.*.message), '[ci skip]') && !contains(toJson(github.event.commits.*.message), '[skip ci]'))
 
     # https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners
-    runs-on: windows-latest
+    # windows-latest has Visual Studio 2026 without MFC for the v143 toolset (MSB8041).
+    # windows-2022 has Visual Studio 2022 with MFC.
+    runs-on: windows-2022
 
     steps:
       - name: Check out repository
