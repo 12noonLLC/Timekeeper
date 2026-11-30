@@ -197,8 +197,10 @@ jobs:
           {
             Write-Host 'NSIS installation failed.'
           }
-          # Add NSIS directory to PATH
+          # Add NSIS directory to PATH, for this step and (via GITHUB_PATH) the later ones.
+          # (windows-2025 does not include NSIS, unlike windows-2022.)
           $env:PATH = "$nsisDir;$env:PATH"
+          Add-Content -Path $env:GITHUB_PATH -Value $nsisDir
 
           #OLD2 Install-Binary -Url "https://downloads.sourceforge.net/project/nsis/NSIS%203/${NsisVersion}/nsis-${NsisVersion}-setup.exe" -Name  "nsis-${NsisVersion}-setup.exe" -ArgumentList ('/S')
           #OLD1 Invoke-Expression (New-Object System.Net.WebClient).DownloadString('https://get.scoop.sh')
