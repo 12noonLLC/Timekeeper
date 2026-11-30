@@ -128,13 +128,14 @@ jobs:
         env:
           DRY_RUN: true
           DEFAULT_BUMP: none
-          WITH_V: false
+          # WITH_V: false makes the action match tags with the regex "^?[0-9]+...",
+          # which the action's Alpine grep rejects, so it finds no tag and never bumps.
+          WITH_V: true
 
       - name: Output bump type
         run: echo Bump type=${{ steps.StepTagNoV.outputs.part }}
 
-      # BUG: `new_tag` has the 'v' even when WITH_V is false.
-      # So, we remove it.
+      # `new_tag` has the 'v' prefix, so we remove it.
       - name: Substitute string
         id: TrimV
         uses: bluwy/substitute-string-action@v3.0.0
