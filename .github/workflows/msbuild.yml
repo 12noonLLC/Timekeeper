@@ -58,7 +58,7 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
   
       - name: Add MSBuild to PATH
         uses: microsoft/setup-msbuild@v3
@@ -115,7 +115,7 @@ jobs:
       TagPart: ${{ steps.StepTagNoV.outputs.part }}
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: '0'
 
@@ -153,7 +153,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Download publish artifact from previous job
       # https://github.com/marketplace/actions/download-a-build-artifact
@@ -233,7 +233,7 @@ jobs:
       contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: '0'
 
